@@ -5,6 +5,9 @@ export interface TeamLivery {
   name: string;
   code: string;
   tagline: string;
+  origin: string;
+  motto: string;
+  typographyStamp: string;
   hullPrimary: string;
   hullAccent: string;
   thrusterGlow: string;
@@ -21,6 +24,7 @@ export interface ShipSpec {
   classification: string;
   pilotName: string;
   callsign: string;
+  pilotImageUrl?: string;
   pilotBio: string;
   stats: {
     speed: number;
@@ -60,6 +64,9 @@ export const TEAM_LIVERIES: TeamLivery[] = [
     name: 'AG-SYSTEMS // NEO-TOKYO',
     code: '01',
     tagline: 'F7200 Founding Syndicate — Ceramic & Signal Red',
+    origin: 'TOKYO ORBITAL SECTOR // JAPAN',
+    motto: 'Sub-millisecond stability across quantum fold boundaries.',
+    typographyStamp: 'システム 01 // AG-SYS ′97',
     hullPrimary: '#DCDFD8',
     hullAccent: '#E61C24',
     thrusterGlow: '#00F0FF',
@@ -70,6 +77,9 @@ export const TEAM_LIVERIES: TeamLivery[] = [
     name: 'QIREX // URAL COMBINE',
     code: '02',
     tagline: 'Heavy Industrial — Gunmetal & Hazard Amber',
+    origin: 'EKATERINBURG FOUNDRY // URAL FED.',
+    motto: 'Brute-force hull mass engineered to survive unshielded fold jumps.',
+    typographyStamp: 'КИРЕКС 02 // HEAVY DRIVE ′97',
     hullPrimary: '#2A2F38',
     hullAccent: '#F5820D',
     thrusterGlow: '#FF5500',
@@ -80,6 +90,9 @@ export const TEAM_LIVERIES: TeamLivery[] = [
     name: 'FEISAR // EURO-ATLANTIC',
     code: '03',
     tagline: 'Aerospace Directorate — Cobalt & Acid Yellow',
+    origin: 'GENEVA / SHEFFIELD // EURO-ATLANTIC',
+    motto: 'Precision aerodynamic balance tuned for Alpha Centauri sprints.',
+    typographyStamp: 'FEISAR 03 // F7200 EURO ′97',
     hullPrimary: '#1145A6',
     hullAccent: '#DFFF00',
     thrusterGlow: '#66FFAA',
@@ -90,6 +103,9 @@ export const TEAM_LIVERIES: TeamLivery[] = [
     name: 'EVENT-00 // PROXIMA SALVAGE',
     code: '00',
     tagline: 'Corrupted Rift Hull — Oxidized Iron & Blood Crimson',
+    origin: 'UNKNOWN // PROXIMA HELLSPACE RIFT',
+    motto: 'LIBERATE TUTEMET EX INFERIS — salvaged hull carrying black-box resonance.',
+    typographyStamp: 'ERR://00 // GRAVITY BREACH',
     hullPrimary: '#1B1413',
     hullAccent: '#C8001A',
     thrusterGlow: '#FF2A00',
@@ -108,6 +124,7 @@ export const SHIPS: ShipSpec[] = [
     classification: 'Asymmetric Twin-Boom Interceptor',
     pilotName: 'KENJI SATO',
     callsign: 'K-ZERO',
+    pilotImageUrl: '/concepts/pilots/kenji-sato.png',
     pilotBio:
       'Former orbital mass-driver test jockey. Famous for threading 40-meter Phase Windows with sub-millisecond airbrake corrections.',
     stats: {
@@ -253,5 +270,14 @@ export const AUDIO_TRACKS: AudioTrack[] = [
     style: 'Dark Jungle + Cathedral Organ Synth',
     cue: 'PSYG-V1 Optic Hardware',
     audioUrl: '/audio/04-liberate-ex-inferis.mp3',
+  },
+  {
+    id: 'wormhole-doom',
+    index: '05',
+    title: 'WORMHOLE DOOM BREACH',
+    bpm: 146,
+    style: '90s Funky Rave → Crushing Doom Metal',
+    cue: 'Wormhole Gate Tone-Shift',
+    audioUrl: '/audio/05-wormhole-doom-breach.mp3',
   },
 ];

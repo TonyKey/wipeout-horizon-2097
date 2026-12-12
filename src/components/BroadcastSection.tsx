@@ -21,6 +21,7 @@ interface BroadcastChannel {
   stamp: string;
   videoUrl?: string;
   imageUrl?: string;
+  compareImages?: { before: string; after: string };
   caption: string;
 }
 
@@ -28,20 +29,20 @@ const CHANNELS: BroadcastChannel[] = [
   {
     id: 'ch0',
     code: 'CH-00 // LAUNCH TRAILER ′97',
-    title: 'wipE′out″ HORIZON ′97 — OFFICIAL CINEMATIC LAUNCH REEL',
-    stamp: 'MASTER REEL ● 24FPS // BLENDER 3D × CONCEPT ART',
+    title: 'WORMHOLE BREACH × DOOM-METAL LAUNCH TRAILER',
+    stamp: 'MASTER REEL ● 24FPS // 90s RAVE → DOOM METAL',
     videoUrl: '/media/horizon97-trailer.mp4',
     caption:
-      'Official 1997-era cinematic trailer cutting from the Sol Relay quantum stream into the Event Horizon Gravity-Fold breach and PSYG-V1 OPTIC cartridge reveal.',
+      'High-production launch trailer cutting from the projected space tunnel and Event Horizon wormhole gate straight into the crushing doom-laden heavy metal Hellscape breach.',
   },
   {
     id: 'ch1',
-    code: 'CH-01 // REALSPACE 3D FEED',
-    title: 'AEGIS-01 BLENDER 3D ORBITAL TUNNEL FLYBY',
-    stamp: 'REC ● EEVEE 3D PASS // 1280×720',
-    videoUrl: '/media/realspace-feed.mp4',
+    code: 'CH-01 // 3D WORMHOLE BREACH',
+    title: 'AEGIS-01 PASSING THROUGH EVENT HORIZON GATE (3D)',
+    stamp: 'BLENDER EEVEE 3D // 120 FRAMES @ 24FPS',
+    videoUrl: '/media/wormhole-breach-3d.mp4',
     caption:
-      'Clean 3D orbital flyby of the asymmetric AEGIS-01 interceptor threading the glowing cyan/acid-yellow wireframe containment stream.',
+      'Continuous 3D chase camera following AEGIS-01 down the cyan energy tunnel, slipping directly through the spinning brass Gravity-Fold wormhole into the Gothic iron Hellscape.',
   },
   {
     id: 'ch2',
@@ -54,17 +55,29 @@ const CHANNELS: BroadcastChannel[] = [
   },
   {
     id: 'ch3',
-    code: 'CH-03 // CONCEPT ARCHIVE',
-    title: 'PSYGNOSIS × tDR 1997 KEY ART ARCHIVE',
-    stamp: 'ARCHIVE // MASTER PRINT ′97',
-    imageUrl: '/concepts/keyart-logo-horizon97.png',
+    code: 'CH-03 // REALSPACE 3D FEED',
+    title: 'AEGIS-01 BLENDER 3D ORBITAL TUNNEL FLYBY',
+    stamp: 'REC ● EEVEE 3D PASS // 1280×720',
+    videoUrl: '/media/realspace-feed.mp4',
     caption:
-      'Original promotional print frame pairing 90s Designers Republic typography with the nine-ring Event Horizon portal.',
+      'Clean 3D orbital flyby of the asymmetric AEGIS-01 interceptor threading the glowing cyan/acid-yellow wireframe containment stream.',
+  },
+  {
+    id: 'ch4',
+    code: 'CH-04 // WORMHOLE KEYFRAMES',
+    title: 'FIRST → LAST FRAME AI VIDEO INTERPOLATION PAIR',
+    stamp: 'NANO BANANA 3 // OMNI 1.2 READY',
+    compareImages: {
+      before: '/concepts/cinematic/wormhole-gate-start.png',
+      after: '/concepts/environments/hellspace-breakout.png',
+    },
+    caption:
+      'Paired hi-res keyframes ready for Gemini Omni 1.2 Flash / OpenArt first-to-last-frame animation: Realspace Wormhole Approach → Hellscape Course Breakout.',
   },
 ];
 
 export const BroadcastSection: React.FC<BroadcastSectionProps> = ({ dimension }) => {
-  const [activeIdx, setActiveIdx] = useState(dimension === 'hellspace' ? 2 : 0);
+  const [activeIdx, setActiveIdx] = useState(dimension === 'hellspace' ? 1 : 0);
   const [muted, setMuted] = useState(true);
   const [paused, setPaused] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -115,7 +128,7 @@ export const BroadcastSection: React.FC<BroadcastSectionProps> = ({ dimension })
                 key={ch.id}
                 type="button"
                 onClick={() => handleSelectChannel(i)}
-                className={`border px-3 py-1.5 font-mono text-xs tracking-wider transition ${
+                className={`border px-3 py-1.5 font-mono text-[11px] tracking-wider transition ${
                   activeIdx === i
                     ? 'border-[var(--accent)] bg-[var(--accent)] font-bold text-black'
                     : 'border-white/20 bg-black/50 text-white/70 hover:border-white/50 hover:text-white'
@@ -141,6 +154,29 @@ export const BroadcastSection: React.FC<BroadcastSectionProps> = ({ dimension })
                 playsInline
                 className="h-full w-full object-cover"
               />
+            ) : active.compareImages ? (
+              <div className="grid h-full w-full grid-cols-1 sm:grid-cols-2">
+                <div className="relative h-full overflow-hidden border-b border-white/20 sm:border-b-0 sm:border-r">
+                  <img
+                    src={active.compareImages.before}
+                    alt="Wormhole Gate Entry Keyframe"
+                    className="h-full w-full object-cover"
+                  />
+                  <span className="absolute top-14 left-4 bg-black/80 px-2.5 py-1 font-mono text-[10px] text-[#00F0FF]">
+                    FRAME 01 // WORMHOLE ENTRY
+                  </span>
+                </div>
+                <div className="relative h-full overflow-hidden">
+                  <img
+                    src={active.compareImages.after}
+                    alt="Hellscape Course Breakout Keyframe"
+                    className="h-full w-full object-cover"
+                  />
+                  <span className="absolute top-14 right-4 bg-black/80 px-2.5 py-1 font-mono text-[10px] text-[#FF6B00]">
+                    FRAME 02 // HELLSCAPE COURSE
+                  </span>
+                </div>
+              </div>
             ) : (
               <img
                 src={active.imageUrl}
@@ -148,6 +184,7 @@ export const BroadcastSection: React.FC<BroadcastSectionProps> = ({ dimension })
                 className="h-full w-full object-cover transition-all duration-500"
               />
             )}
+
             <div className="crt-scanlines pointer-events-none absolute inset-0 opacity-35" />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/50" />
 
@@ -220,10 +257,10 @@ export const BroadcastSection: React.FC<BroadcastSectionProps> = ({ dimension })
                   {active.caption}
                 </p>
               </div>
-              {active.id === 'ch2' && (
+              {(active.id === 'ch1' || active.id === 'ch2') && (
                 <div className="flex shrink-0 items-center gap-2 border border-[#FF6B00]/50 bg-[#C8001A]/20 px-3 py-2 font-mono text-[11px] text-[#FF6B00]">
                   <AlertTriangle className="h-4 w-4" />
-                  <span>HELLSPACE BREACH</span>
+                  <span>WORMHOLE BREACH</span>
                 </div>
               )}
             </div>

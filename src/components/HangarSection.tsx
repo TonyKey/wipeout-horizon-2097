@@ -1,7 +1,15 @@
-import React, { Suspense } from 'react';
+import React, { Suspense, useEffect, useRef, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { ContactShadows, OrbitControls, Stars } from '@react-three/drei';
-import { Crosshair, Play, RotateCw, Shield, User } from 'lucide-react';
+import {
+  Crosshair,
+  FileCode2,
+  Play,
+  RotateCw,
+  Shield,
+  User,
+  X,
+} from 'lucide-react';
 import {
   DimensionMode,
   SHIPS,
@@ -10,6 +18,7 @@ import {
   TeamLivery,
 } from '../data/gameData';
 import { ShipPreviewMesh } from './ShipPreviewMesh';
+import { TeamBrandSheet } from './TeamBrandSheet';
 
 interface HangarSectionProps {
   dimension: DimensionMode;
@@ -61,7 +70,20 @@ export const HangarSection: React.FC<HangarSectionProps> = ({
   onSelectLivery,
   onLaunchGame,
 }) => {
+  const [brandOpen, setBrandOpen] = useState(false);
+  const brandDialogRef = useRef<HTMLDialogElement | null>(null);
   const isHell = dimension === 'hellspace';
+
+  useEffect(() => {
+    const dialog = brandDialogRef.current;
+    if (!dialog) return;
+    if (brandOpen && !dialog.open) {
+      dialog.showModal();
+    } else if (!brandOpen && dialog.open) {
+      dialog.close();
+    }
+  }, [brandOpen]);
+
   const statEntries = [
     { label: 'TOP SPEED', val: selectedShip.stats.speed },
     { label: 'THRUST', val: selectedShip.stats.thrust },
@@ -185,8 +207,8 @@ export const HangarSection: React.FC<HangarSectionProps> = ({
               </Canvas>
             </div>
 
-            {/* Bottom Concept Reference Thumbnail Bar */}
-            <div className="flex items-center justify-between border-t border-white/15 bg-black/80 px-4 py-3">
+            {/* Bottom Concept & Brand Identity Bar */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/15 bg-black/80 px-4 py-3">
               <div className="flex items-center gap-3">
                 <img
                   src={selectedShip.conceptUrl}
@@ -202,13 +224,18 @@ export const HangarSection: React.FC<HangarSectionProps> = ({
                   </div>
                 </div>
               </div>
-              <span className="hidden font-mono text-[11px] text-[var(--accent)] sm:inline">
-                {selectedLivery.name}
-              </span>
+              <button
+                type="button"
+                onClick={() => setBrandOpen(true)}
+                className="flex items-center gap-1.5 border border-white/25 bg-white/5 px-3 py-1.5 font-mono text-[11px] text-[var(--accent)] transition hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-black"
+              >
+                <FileCode2 className="h-3.5 w-3.5" />
+                <span>INSPECT TEAM BRAND SHEET</span>
+              </button>
             </div>
           </div>
 
-          {/* Right 5 Cols: Team Liveries, Pilot Dossier & Telemetry */}
+          {/* Right 5 Cols: Team Liveries, Pilot Portrait Dossier & Telemetry */}
           <div className="flex flex-col justify-between gap-5 border border-white/20 bg-[var(--surface-elevated)] p-5 lg:col-span-5">
             {/* Team Livery Selector */}
             <div>
@@ -256,21 +283,42 @@ export const HangarSection: React.FC<HangarSectionProps> = ({
               </div>
             </div>
 
-            {/* Pilot Dossier */}
+            {/* Pilot Dossier with Hi-Res Portrait */}
             <div className="border border-white/15 bg-black/45 p-4">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 font-mono text-xs text-[var(--accent)]">
-                  <User className="h-4 w-4" />
-                  <span>PILOT // {selectedShip.pilotName}</span>
+              <div className="flex gap-3.5">
+                <div className="relative h-20 w-20 shrink-0 overflow-hidden border border-white/25 bg-[#0A0D12]">
+                  {selectedShip.pilotImageUrl ? (
+                    <img
+                      src={selectedShip.pilotImageUrl}
+                      alt={selectedShip.pilotName}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-b from-white/5 to-black text-center">
+                      <User className="h-7 w-7 text-[var(--accent)]" />
+                      <span className="mt-1 font-mono text-[8px] tracking-widest text-white/60">
+                        {selectedShip.callsign}
+                      </span>
+                    </div>
+                  )}
+                  <div className="crt-scanlines pointer-events-none absolute inset-0 opacity-35" />
                 </div>
-                <span className="border border-white/20 px-2 py-0.5 font-mono text-[10px] text-white/80">
-                  {selectedShip.callsign}
-                </span>
+
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="truncate font-mono text-xs font-bold text-[var(--accent)]">
+                      PILOT // {selectedShip.pilotName}
+                    </div>
+                    <span className="shrink-0 border border-white/20 px-1.5 py-0.5 font-mono text-[10px] text-white/80">
+                      {selectedShip.callsign}
+                    </span>
+                  </div>
+                  <p className="mt-1.5 font-sans text-xs leading-relaxed text-white/75">
+                    {selectedShip.pilotBio}
+                  </p>
+                </div>
               </div>
-              <p className="mt-2 font-sans text-xs leading-relaxed text-white/75">
-                {selectedShip.pilotBio}
-              </p>
-              <p className="mt-2 border-t border-white/10 pt-2 font-mono text-[11px] text-[var(--muted)]">
+              <p className="mt-3 border-t border-white/10 pt-2 font-mono text-[11px] text-[var(--muted)]">
                 {selectedShip.notes}
               </p>
             </div>
@@ -312,6 +360,44 @@ export const HangarSection: React.FC<HangarSectionProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Team Brand Identity & Concept Inspection Modal */}
+      <dialog
+        ref={brandDialogRef}
+        onClose={() => setBrandOpen(false)}
+        className="w-full max-w-4xl border-2 border-[var(--accent)] bg-[#0A0D12] p-6 text-white backdrop:bg-black/85"
+      >
+        <div className="mb-4 flex items-center justify-between">
+          <div className="font-mono text-xs tracking-widest text-[var(--accent)]">
+            DESIGNERS REPUBLIC ARCHIVE // CONSTRUCTOR BRANDING &amp; CONCEPT
+          </div>
+          <button
+            type="button"
+            onClick={() => setBrandOpen(false)}
+            className="border border-white/25 p-1.5 text-white/70 hover:text-white"
+            aria-label="Close brand sheet modal"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        <div className="grid gap-6 lg:grid-cols-2">
+          <TeamBrandSheet livery={selectedLivery} />
+          <div className="flex flex-col justify-between border border-white/20 bg-black p-4">
+            <img
+              src={selectedShip.conceptUrl}
+              alt={selectedShip.name}
+              className="aspect-video w-full object-cover"
+            />
+            <div className="mt-4 font-mono text-xs">
+              <div className="text-[10px] tracking-widest text-white/50">
+                HI-RES CONCEPT RENDER // {selectedShip.name}
+              </div>
+              <p className="mt-1 text-white/80">{selectedShip.notes}</p>
+            </div>
+          </div>
+        </div>
+      </dialog>
     </section>
   );
 };
