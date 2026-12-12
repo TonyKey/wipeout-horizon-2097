@@ -8,6 +8,7 @@ export interface TeamLivery {
   origin: string;
   motto: string;
   typographyStamp: string;
+  brandPosterUrl: string;
   hullPrimary: string;
   hullAccent: string;
   thrusterGlow: string;
@@ -67,6 +68,7 @@ export const TEAM_LIVERIES: TeamLivery[] = [
     origin: 'TOKYO ORBITAL SECTOR // JAPAN',
     motto: 'Sub-millisecond stability across quantum fold boundaries.',
     typographyStamp: 'システム 01 // AG-SYS ′97',
+    brandPosterUrl: '/concepts/branding/brand-agsys.png',
     hullPrimary: '#DCDFD8',
     hullAccent: '#E61C24',
     thrusterGlow: '#00F0FF',
@@ -80,6 +82,7 @@ export const TEAM_LIVERIES: TeamLivery[] = [
     origin: 'EKATERINBURG FOUNDRY // URAL FED.',
     motto: 'Brute-force hull mass engineered to survive unshielded fold jumps.',
     typographyStamp: 'КИРЕКС 02 // HEAVY DRIVE ′97',
+    brandPosterUrl: '/concepts/branding/brand-qirex.png',
     hullPrimary: '#2A2F38',
     hullAccent: '#F5820D',
     thrusterGlow: '#FF5500',
@@ -93,6 +96,7 @@ export const TEAM_LIVERIES: TeamLivery[] = [
     origin: 'GENEVA / SHEFFIELD // EURO-ATLANTIC',
     motto: 'Precision aerodynamic balance tuned for Alpha Centauri sprints.',
     typographyStamp: 'FEISAR 03 // F7200 EURO ′97',
+    brandPosterUrl: '/concepts/branding/brand-feisar.png',
     hullPrimary: '#1145A6',
     hullAccent: '#DFFF00',
     thrusterGlow: '#66FFAA',
@@ -106,6 +110,7 @@ export const TEAM_LIVERIES: TeamLivery[] = [
     origin: 'UNKNOWN // PROXIMA HELLSPACE RIFT',
     motto: 'LIBERATE TUTEMET EX INFERIS — salvaged hull carrying black-box resonance.',
     typographyStamp: 'ERR://00 // GRAVITY BREACH',
+    brandPosterUrl: '/concepts/cinematic/wormhole-hellscape-end.png',
     hullPrimary: '#1B1413',
     hullAccent: '#C8001A',
     thrusterGlow: '#FF2A00',
@@ -147,6 +152,7 @@ export const SHIPS: ShipSpec[] = [
     classification: 'Brutalist Gothic-Rib Dreadnought',
     pilotName: 'ELENA VOLKOV',
     callsign: 'IRON-9',
+    pilotImageUrl: '/concepts/pilots/elena-volkov.png',
     pilotBio:
       'Deep-core salvage veteran who survived a 14-second unshielded Gravity-Fold breach near Proxima B. Never backs off throttle.',
     stats: {
@@ -169,6 +175,7 @@ export const SHIPS: ShipSpec[] = [
     classification: 'Needle-Wing Fold Prototype',
     pilotName: 'MARCUS VANCE',
     callsign: 'VANCE-77',
+    pilotImageUrl: '/concepts/pilots/marcus-vance.png',
     pilotBio:
       'F7200 championship prodigy obsessed with riding the razor edge of tunnel collapse to shave tenths off Alpha Centauri splits.',
     stats: {
@@ -236,8 +243,26 @@ export const STAR_ROUTE: StarRouteNode[] = [
 
 export const AUDIO_TRACKS: AudioTrack[] = [
   {
-    id: 'boot-97',
+    id: 'lyria-rave',
     index: '01',
+    title: 'FUNKY RAVE DRIVE [LYRIA 3.5]',
+    bpm: 146,
+    style: '90s UK Big-Beat Breakbeat + 303 Acid',
+    cue: 'Realspace Tunnel Stream',
+    audioUrl: '/audio/lyria-realspace-rave.mp3',
+  },
+  {
+    id: 'lyria-doom',
+    index: '02',
+    title: 'DOOM METAL BREACH [LYRIA 3.5]',
+    bpm: 128,
+    style: 'Drop-C Sludge Metal + Industrial Breaks',
+    cue: 'Hellspace Course Tone-Shift',
+    audioUrl: '/audio/lyria-hellspace-doom.mp3',
+  },
+  {
+    id: 'boot-97',
+    index: '03',
     title: 'BOOT SEQUENCE ′97',
     bpm: 142,
     style: 'TB-303 Acid + Chopped Breakbeat',
@@ -246,30 +271,12 @@ export const AUDIO_TRACKS: AudioTrack[] = [
   },
   {
     id: 'centauri-drive',
-    index: '02',
+    index: '04',
     title: 'ALPHA CENTAURI DRIVE',
     bpm: 156,
     style: 'Prodigy-Era Rave + Drop-D Metal Stabs',
     cue: 'Realspace Space-Tunnel',
     audioUrl: '/audio/02-alpha-centauri-drive.mp3',
-  },
-  {
-    id: 'gravity-breach',
-    index: '03',
-    title: 'GRAVITY FOLD BREACH',
-    bpm: 164,
-    style: 'Industrial Hardcore + Thrash Riff + Sirens',
-    cue: 'Hellspace Breakout Climax',
-    audioUrl: '/audio/03-gravity-fold-breach.mp3',
-  },
-  {
-    id: 'liberate-inferis',
-    index: '04',
-    title: 'LIBERATE EX INFERIS',
-    bpm: 138,
-    style: 'Dark Jungle + Cathedral Organ Synth',
-    cue: 'PSYG-V1 Optic Hardware',
-    audioUrl: '/audio/04-liberate-ex-inferis.mp3',
   },
   {
     id: 'wormhole-doom',

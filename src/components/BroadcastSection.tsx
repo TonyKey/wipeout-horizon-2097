@@ -28,51 +28,51 @@ interface BroadcastChannel {
 const CHANNELS: BroadcastChannel[] = [
   {
     id: 'ch0',
-    code: 'CH-00 // LAUNCH TRAILER ′97',
-    title: 'WORMHOLE BREACH × DOOM-METAL LAUNCH TRAILER',
-    stamp: 'MASTER REEL ● 24FPS // 90s RAVE → DOOM METAL',
+    code: 'CH-00 // CINEMA LAUNCH TRAILER',
+    title: 'wipE′out″ HORIZON ′97 — MASTER LAUNCH REEL',
+    stamp: 'MASTER REEL ● OMNI 1.2 1080P × LYRIA 3.5 RAVE/DOOM',
     videoUrl: '/media/horizon97-trailer.mp4',
     caption:
-      'High-production launch trailer cutting from the projected space tunnel and Event Horizon wormhole gate straight into the crushing doom-laden heavy metal Hellscape breach.',
+      'Master trailer opening on the orbital hangar launch, flashing tDR constructor posters, diving through the Wormhole Gate as Lyria 3.5 shifts from 90s rave into crushing Doom Metal, and snapping the PSYG-V1 cartridge.',
   },
   {
     id: 'ch1',
-    code: 'CH-01 // 3D WORMHOLE BREACH',
-    title: 'AEGIS-01 PASSING THROUGH EVENT HORIZON GATE (3D)',
-    stamp: 'BLENDER EEVEE 3D // 120 FRAMES @ 24FPS',
-    videoUrl: '/media/wormhole-breach-3d.mp4',
+    code: 'CH-01 // AI WORMHOLE BREACH (1080P)',
+    title: 'AEGIS-01 THROUGH EVENT HORIZON GATE → HELLSCAPE',
+    stamp: 'GEMINI OMNI 1.2 FLASH // 1920×1080 @ 24FPS',
+    videoUrl: '/media/ai-wormhole-breach.mp4',
     caption:
-      'Continuous 3D chase camera following AEGIS-01 down the cyan energy tunnel, slipping directly through the spinning brass Gravity-Fold wormhole into the Gothic iron Hellscape.',
+      '1080p keyframe-interpolated sequence transitioning continuously from the cyan space tunnel into the spinning wormhole and out onto the molten Gothic viaduct with burning rival craft.',
   },
   {
     id: 'ch2',
-    code: 'CH-02 // HELLSPACE 3D BREACH',
-    title: 'VULCAN-IX — EVENT HORIZON RIFT CAPTURE',
-    stamp: 'ERR ● SIGNAL CORRUPTED // GRAVITY DRIVE ACTIVE',
-    videoUrl: '/media/hellspace-breach.mp4',
+    code: 'CH-02 // AI ORBITAL HANGAR (1080P)',
+    title: 'F7200 LAUNCH BAY — FLEET READY FOR IGNITION',
+    stamp: 'GEMINI OMNI 1.2 FLASH // 1920×1080 @ 24FPS',
+    videoUrl: '/media/ai-hangar-launch.mp4',
     caption:
-      'Recovered 3D black-box footage of VULCAN-IX punching past dark Gothic cathedral arches and rotating molten Gravity-Drive rings.',
+      '1080p IMAX crane pass gliding through drifting cryogenic mist past AEGIS-01, VULCAN-IX, and AURORA-S on wet steel deck plates.',
   },
   {
     id: 'ch3',
-    code: 'CH-03 // REALSPACE 3D FEED',
-    title: 'AEGIS-01 BLENDER 3D ORBITAL TUNNEL FLYBY',
-    stamp: 'REC ● EEVEE 3D PASS // 1280×720',
-    videoUrl: '/media/realspace-feed.mp4',
+    code: 'CH-03 // BLENDER 3D BREACH PASS',
+    title: 'BLENDER EEVEE 3D — WORMHOLE CORRIDOR PASS',
+    stamp: 'BLENDER 5.2.2 EEVEE // 120 FRAMES',
+    videoUrl: '/media/wormhole-breach-3d.mp4',
     caption:
-      'Clean 3D orbital flyby of the asymmetric AEGIS-01 interceptor threading the glowing cyan/acid-yellow wireframe containment stream.',
+      'Raw 3D camera pass rendered in Blender 5.2.2 LTS tracking our exported AEGIS-01 mesh straight through the counter-rotating Gravity-Fold rings.',
   },
   {
     id: 'ch4',
-    code: 'CH-04 // WORMHOLE KEYFRAMES',
-    title: 'FIRST → LAST FRAME AI VIDEO INTERPOLATION PAIR',
-    stamp: 'NANO BANANA 3 // OMNI 1.2 READY',
+    code: 'CH-04 // WORMHOLE KEYFRAME PAIR',
+    title: 'NANO BANANA 3 — MATCHED ENTRY & HELLSCAPE FRAMES',
+    stamp: '2K PRODUCTION STILLS // OMNI 1.2 SOURCE PAIR',
     compareImages: {
       before: '/concepts/cinematic/wormhole-gate-start.png',
-      after: '/concepts/environments/hellspace-breakout.png',
+      after: '/concepts/cinematic/wormhole-hellscape-end.png',
     },
     caption:
-      'Paired hi-res keyframes ready for Gemini Omni 1.2 Flash / OpenArt first-to-last-frame animation: Realspace Wormhole Approach → Hellscape Course Breakout.',
+      'Exact camera-matched 2K keyframes feeding CH-01: Realspace Wormhole Gate approach on the left → Doom-laden Gothic Hellscape course on the right.',
   },
 ];
 
@@ -116,7 +116,7 @@ export const BroadcastSection: React.FC<BroadcastSectionProps> = ({ dimension })
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <div className="font-mono text-xs tracking-[0.25em] text-[var(--secondary)]">
-              03 // CINEMATIC LAUNCH TRAILER &amp; 3D BROADCAST
+              03 // CINEMA LAUNCH TRAILER &amp; 1080P BROADCAST
             </div>
             <h2 className="mt-1 font-display text-3xl font-black uppercase text-white sm:text-4xl">
               GAMEPLAY &amp; BROADCAST FEED
@@ -185,7 +185,7 @@ export const BroadcastSection: React.FC<BroadcastSectionProps> = ({ dimension })
               />
             )}
 
-            <div className="crt-scanlines pointer-events-none absolute inset-0 opacity-35" />
+            <div className="crt-scanlines pointer-events-none absolute inset-0 opacity-30" />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/50" />
 
             {/* Top HUD Stamp & Video Controls */}
@@ -257,7 +257,7 @@ export const BroadcastSection: React.FC<BroadcastSectionProps> = ({ dimension })
                   {active.caption}
                 </p>
               </div>
-              {(active.id === 'ch1' || active.id === 'ch2') && (
+              {(active.id === 'ch1' || active.id === 'ch3') && (
                 <div className="flex shrink-0 items-center gap-2 border border-[#FF6B00]/50 bg-[#C8001A]/20 px-3 py-2 font-mono text-[11px] text-[#FF6B00]">
                   <AlertTriangle className="h-4 w-4" />
                   <span>WORMHOLE BREACH</span>

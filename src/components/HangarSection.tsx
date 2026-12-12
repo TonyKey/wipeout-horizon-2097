@@ -382,7 +382,16 @@ export const HangarSection: React.FC<HangarSectionProps> = ({
         </div>
 
         <div className="grid gap-6 lg:grid-cols-2">
-          <TeamBrandSheet livery={selectedLivery} />
+          <div className="flex flex-col gap-4">
+            <div className="border border-white/20 bg-black p-2">
+              <img
+                src={selectedLivery.brandPosterUrl}
+                alt={`${selectedLivery.name} Identity Poster`}
+                className="aspect-video w-full object-cover"
+              />
+            </div>
+            <TeamBrandSheet livery={selectedLivery} />
+          </div>
           <div className="flex flex-col justify-between border border-white/20 bg-black p-4">
             <img
               src={selectedShip.conceptUrl}
