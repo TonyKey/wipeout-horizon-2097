@@ -1,0 +1,252 @@
+export type DimensionMode = 'realspace' | 'hellspace';
+
+export interface TeamLivery {
+  id: string;
+  name: string;
+  code: string;
+  tagline: string;
+  hullPrimary: string;
+  hullAccent: string;
+  thrusterGlow: string;
+  badgeColor: string;
+}
+
+export interface ShipSpec {
+  id: 'aegis-01' | 'vulcan-ix' | 'aurora-s';
+  name: string;
+  modelUrl: string;
+  conceptUrl: string;
+  defaultTeamId: string;
+  manufacturer: string;
+  classification: string;
+  pilotName: string;
+  callsign: string;
+  pilotBio: string;
+  stats: {
+    speed: number;
+    thrust: number;
+    handling: number;
+    shield: number;
+    riftStability: number;
+  };
+  notes: string;
+}
+
+export interface StarRouteNode {
+  id: string;
+  index: string;
+  name: string;
+  sector: string;
+  distanceLy: string;
+  riftProbability: number;
+  phaseWindowSec: string;
+  status: string;
+  description: string;
+}
+
+export interface AudioTrack {
+  id: string;
+  index: string;
+  title: string;
+  bpm: number;
+  style: string;
+  cue: string;
+}
+
+export const TEAM_LIVERIES: TeamLivery[] = [
+  {
+    id: 'ag-sys',
+    name: 'AG-SYSTEMS // NEO-TOKYO',
+    code: '01',
+    tagline: 'F7200 Founding Syndicate — Ceramic & Signal Red',
+    hullPrimary: '#DCDFD8',
+    hullAccent: '#E61C24',
+    thrusterGlow: '#00F0FF',
+    badgeColor: '#E61C24',
+  },
+  {
+    id: 'qirex',
+    name: 'QIREX // URAL COMBINE',
+    code: '02',
+    tagline: 'Heavy Industrial — Gunmetal & Hazard Amber',
+    hullPrimary: '#2A2F38',
+    hullAccent: '#F5820D',
+    thrusterGlow: '#FF5500',
+    badgeColor: '#F5820D',
+  },
+  {
+    id: 'feisar',
+    name: 'FEISAR // EURO-ATLANTIC',
+    code: '03',
+    tagline: 'Aerospace Directorate — Cobalt & Acid Yellow',
+    hullPrimary: '#1145A6',
+    hullAccent: '#DFFF00',
+    thrusterGlow: '#66FFAA',
+    badgeColor: '#DFFF00',
+  },
+  {
+    id: 'event-00',
+    name: 'EVENT-00 // PROXIMA SALVAGE',
+    code: '00',
+    tagline: 'Corrupted Rift Hull — Oxidized Iron & Blood Crimson',
+    hullPrimary: '#1B1413',
+    hullAccent: '#C8001A',
+    thrusterGlow: '#FF2A00',
+    badgeColor: '#C8001A',
+  },
+];
+
+export const SHIPS: ShipSpec[] = [
+  {
+    id: 'aegis-01',
+    name: 'AEGIS-01',
+    modelUrl: '/models/aegis-01.glb',
+    conceptUrl: '/concepts/ships/aegis-01.png',
+    defaultTeamId: 'ag-sys',
+    manufacturer: 'Neo-Tokyo Orbital Propulsion',
+    classification: 'Asymmetric Twin-Boom Interceptor',
+    pilotName: 'KENJI SATO',
+    callsign: 'K-ZERO',
+    pilotBio:
+      'Former orbital mass-driver test jockey. Famous for threading 40-meter Phase Windows with sub-millisecond airbrake corrections.',
+    stats: {
+      speed: 84,
+      thrust: 92,
+      handling: 95,
+      shield: 68,
+      riftStability: 88,
+    },
+    notes:
+      '20% extended port sensor boom balances a cantilevered starboard canopy and exposed single-gimbal Gravity-Fold Ring.',
+  },
+  {
+    id: 'vulcan-ix',
+    name: 'VULCAN-IX',
+    modelUrl: '/models/vulcan-ix.glb',
+    conceptUrl: '/concepts/ships/vulcan-ix.png',
+    defaultTeamId: 'qirex',
+    manufacturer: 'Ural Heavy Aerospace & Mining',
+    classification: 'Brutalist Gothic-Rib Dreadnought',
+    pilotName: 'ELENA VOLKOV',
+    callsign: 'IRON-9',
+    pilotBio:
+      'Deep-core salvage veteran who survived a 14-second unshielded Gravity-Fold breach near Proxima B. Never backs off throttle.',
+    stats: {
+      speed: 96,
+      thrust: 86,
+      handling: 64,
+      shield: 98,
+      riftStability: 72,
+    },
+    notes:
+      'Oversized starboard heat-sink nacelle braced by five riveted cathedral spine ribs and a cogged magnetic containment ring.',
+  },
+  {
+    id: 'aurora-s',
+    name: 'AURORA-S',
+    modelUrl: '/models/aurora-s.glb',
+    conceptUrl: '/concepts/ships/aurora-s.png',
+    defaultTeamId: 'feisar',
+    manufacturer: 'Euro-Atlantic Directorate',
+    classification: 'Needle-Wing Fold Prototype',
+    pilotName: 'MARCUS VANCE',
+    callsign: 'VANCE-77',
+    pilotBio:
+      'F7200 championship prodigy obsessed with riding the razor edge of tunnel collapse to shave tenths off Alpha Centauri splits.',
+    stats: {
+      speed: 90,
+      thrust: 88,
+      handling: 87,
+      shield: 82,
+      riftStability: 91,
+    },
+    notes:
+      'Asymmetric swept port gull-wing counterweighted by an exposed starboard intake turbine and dual concentric tail rings.',
+  },
+];
+
+export const STAR_ROUTE: StarRouteNode[] = [
+  {
+    id: 'sol-relay',
+    index: '01',
+    name: 'SOL RELAY GATE',
+    sector: '0.00 LY // ORBITAL LAUNCH',
+    distanceLy: '0.00 LY',
+    riftProbability: 8,
+    phaseWindowSec: '14.0s',
+    status: 'NOMINAL',
+    description:
+      'High-output quantum projector ring fires the initial realspace energy stream out of the Kuiper launch corridor.',
+  },
+  {
+    id: 'oort-stream',
+    index: '02',
+    name: 'OORT PROJECTED STREAM',
+    sector: '1.42 LY // DEEP STREAM',
+    distanceLy: '1.42 LY',
+    riftProbability: 34,
+    phaseWindowSec: '6.5s',
+    status: 'HIGH VELOCITY',
+    description:
+      'Maintain trajectory inside the glowing wireframe energy walls. Leaving the boundary shreds shield plating at 900+ KM/H.',
+  },
+  {
+    id: 'event-anomaly',
+    index: '03',
+    name: 'GRAVITY-FOLD BREACH',
+    sector: '3.18 LY // HELLSPACE RIFT',
+    distanceLy: '3.18 LY',
+    riftProbability: 99,
+    phaseWindowSec: '2.1s',
+    status: 'CRITICAL // BREACH',
+    description:
+      'The projected tunnel fractures into Event Horizon space—Gothic iron spires, burning rivals, and a fleeting Phase Escape Window.',
+  },
+  {
+    id: 'alpha-centauri',
+    index: '04',
+    name: 'ALPHA CENTAURI FINISH',
+    sector: '4.37 LY // TWIN-STAR GATE',
+    distanceLy: '4.37 LY',
+    riftProbability: 12,
+    phaseWindowSec: 'OPEN',
+    status: 'TARGET LOCK',
+    description:
+      'Thread the white-gold Phase Window before hull collapse to drop back into Realspace under the twin suns of Alpha Centauri.',
+  },
+];
+
+export const AUDIO_TRACKS: AudioTrack[] = [
+  {
+    id: 'boot-97',
+    index: '01',
+    title: 'BOOT SEQUENCE ′97',
+    bpm: 142,
+    style: 'TB-303 Acid + Chopped Breakbeat',
+    cue: 'Hangar & System Init',
+  },
+  {
+    id: 'centauri-drive',
+    index: '02',
+    title: 'ALPHA CENTAURI DRIVE',
+    bpm: 156,
+    style: 'Prodigy-Era Rave + Drop-D Metal Stabs',
+    cue: 'Realspace Space-Tunnel',
+  },
+  {
+    id: 'gravity-breach',
+    index: '03',
+    title: 'GRAVITY FOLD BREACH',
+    bpm: 164,
+    style: 'Industrial Hardcore + Thrash Riff + Sirens',
+    cue: 'Hellspace Breakout Climax',
+  },
+  {
+    id: 'liberate-inferis',
+    index: '04',
+    title: 'LIBERATE EX INFERIS',
+    bpm: 138,
+    style: 'Dark Jungle + Cathedral Organ Synth',
+    cue: 'PSYG-V1 Optic Hardware',
+  },
+];

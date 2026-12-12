@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+html[data-dimension='realspace'] {
+  --surface: #0a0d12;
+  --surface-elevated: #11161f;
+  --accent: #e8ff00;
+  --secondary: #00f0ff;
+  --danger: #ff2a2a;
+  --ink: #eaece6;
+  --muted: #8a94a6;
+  --grid-line: rgba(0, 240, 255, 0.14);
+}
+
+html[data-dimension='hellspace'] {
+  --surface: #090404;
+  --surface-elevated: #160a09;
+  --accent: #ff6b00;
+  --secondary: #c8001a;
+  --danger: #ff003c;
+  --ink: #f4e6e1;
+  --muted: #a67c76;
+  --grid-line: rgba(200, 0, 26, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--surface);
+  color: var(--ink);
+  transition: background-color 0.45s ease, color 0.35s ease;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background-color: var(--surface);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+}
+
+/* 1997 CRT Scanline Overlay */
+.crt-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(0, 0, 0, 0.22) 3px,
+    rgba(0, 0, 0, 0.22) 4px
+  );
+  pointer-events: none;
+}
+
+/* Swiss Grid Background */
+.swiss-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Hellspace glitch jitter */
+@keyframes hellGlitch {
+  0%, 92%, 100% {
+    transform: translate(0, 0);
+    filter: none;
+  }
+  93% {
+    transform: translate(-2px, 1px);
+    filter: hue-rotate(-14deg) saturate(1.4);
+  }
+  95% {
+    transform: translate(2px, -1px);
+    filter: contrast(1.25);
+  }
+  97% {
+    transform: translate(-1px, 0);
+  }
+}
+
+html[data-dimension='hellspace'] .hell-glitch-target {
+  animation: hellGlitch 4.5s infinite;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--secondary);
+}
