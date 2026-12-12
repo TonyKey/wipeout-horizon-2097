@@ -51,6 +51,7 @@ export interface AudioTrack {
   bpm: number;
   style: string;
   cue: string;
+  audioUrl: string;
 }
 
 export const TEAM_LIVERIES: TeamLivery[] = [
@@ -224,6 +225,7 @@ export const AUDIO_TRACKS: AudioTrack[] = [
     bpm: 142,
     style: 'TB-303 Acid + Chopped Breakbeat',
     cue: 'Hangar & System Init',
+    audioUrl: '/audio/01-boot-sequence-97.mp3',
   },
   {
     id: 'centauri-drive',
@@ -232,6 +234,7 @@ export const AUDIO_TRACKS: AudioTrack[] = [
     bpm: 156,
     style: 'Prodigy-Era Rave + Drop-D Metal Stabs',
     cue: 'Realspace Space-Tunnel',
+    audioUrl: '/audio/02-alpha-centauri-drive.mp3',
   },
   {
     id: 'gravity-breach',
@@ -240,6 +243,7 @@ export const AUDIO_TRACKS: AudioTrack[] = [
     bpm: 164,
     style: 'Industrial Hardcore + Thrash Riff + Sirens',
     cue: 'Hellspace Breakout Climax',
+    audioUrl: '/audio/03-gravity-fold-breach.mp3',
   },
   {
     id: 'liberate-inferis',
@@ -248,5 +252,6 @@ export const AUDIO_TRACKS: AudioTrack[] = [
     bpm: 138,
     style: 'Dark Jungle + Cathedral Organ Synth',
     cue: 'PSYG-V1 Optic Hardware',
+    audioUrl: '/audio/04-liberate-ex-inferis.mp3',
   },
 ];

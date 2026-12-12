@@ -97,6 +97,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </button>
 
             <a
+              href="#broadcast"
+              className="flex items-center gap-2 border border-white/30 bg-white/5 px-5 py-3 font-mono text-xs font-bold tracking-widest text-white transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            >
+              <Play className="h-4 w-4" />
+              <span>WATCH LAUNCH TRAILER</span>
+            </a>
+
+            <a
               href="#hangar"
               className="flex items-center gap-2 border border-white/30 bg-white/5 px-5 py-3 font-mono text-xs font-bold tracking-widest text-white transition hover:border-[var(--secondary)] hover:text-[var(--secondary)]"
             >

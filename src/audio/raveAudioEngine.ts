@@ -1,10 +1,13 @@
 import { AUDIO_TRACKS } from '../data/gameData';
 
-// Procedural 90s Big-Beat Acid Rave x Heavy Metal Web Audio Synthesizer (Prodigy Homage)
+// Dual-mode 90s Big-Beat Acid Rave x Heavy Metal Engine:
+// Streams mastered MP3 tracks through Web Audio AnalyserNode, with procedural synth fallback + real-time SFX.
 class RaveAudioEngine {
   private ctx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
   private analyser: AnalyserNode | null = null;
+  private audioEl: HTMLAudioElement | null = null;
+  private mediaSource: MediaElementAudioSourceNode | null = null;
   private distortionCurve: Float32Array<ArrayBuffer> | null = null;
   private noiseBuffer: AudioBuffer | null = null;
 
@@ -12,13 +15,16 @@ class RaveAudioEngine {
   private currentTrackIdx = 0;
   private step = 0;
   private timerId: number | null = null;
-  private volume = 0.55;
+  private volume = 0.6;
   private listeners: Set<() => void> = new Set();
 
   private ensureContext(): AudioContext | null {
     if (typeof window === 'undefined') return null;
     if (!this.ctx) {
-      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext })
+          .webkitAudioContext;
       if (!AudioCtx) return null;
       this.ctx = new AudioCtx();
       this.masterGain = this.ctx.createGain();
@@ -37,6 +43,21 @@ class RaveAudioEngine {
       void this.ctx.resume();
     }
     return this.ctx;
+  }
+
+  private ensureAudioElement(ctx: AudioContext): HTMLAudioElement {
+    if (!this.audioEl) {
+      const el = new Audio();
+      el.loop = true;
+      el.crossOrigin = 'anonymous';
+      el.preload = 'auto';
+      this.audioEl = el;
+      if (this.masterGain) {
+        this.mediaSource = ctx.createMediaElementSource(el);
+        this.mediaSource.connect(this.masterGain);
+      }
+    }
+    return this.audioEl;
   }
 
   private makeDistortionCurve(amount: number): Float32Array<ArrayBuffer> {
@@ -88,16 +109,29 @@ class RaveAudioEngine {
   }
 
   playTrack(index: number) {
-    const idx = ((index % AUDIO_TRACKS.length) + AUDIO_TRACKS.length) % AUDIO_TRACKS.length;
+    const idx =
+      ((index % AUDIO_TRACKS.length) + AUDIO_TRACKS.length) % AUDIO_TRACKS.length;
     this.currentTrackIdx = idx;
-    this.ensureContext();
-    this.stopLoop();
+    const ctx = this.ensureContext();
+    this.stopSynthLoop();
     this.isPlaying = true;
-    this.step = 0;
-    const bpm = AUDIO_TRACKS[idx].bpm;
-    const stepMs = (60 / bpm / 4) * 1000; // 16th-note step
-    this.tick();
-    this.timerId = window.setInterval(() => this.tick(), stepMs);
+
+    const track = AUDIO_TRACKS[idx];
+    if (ctx && track.audioUrl) {
+      const el = this.ensureAudioElement(ctx);
+      if (el.getAttribute('data-track-id') !== track.id) {
+        el.src = track.audioUrl;
+        el.setAttribute('data-track-id', track.id);
+      }
+      el.currentTime = 0;
+      el.play().catch(() => {
+        // Fallback to procedural Web Audio synth if MP3 stream is blocked
+        this.startSynthLoop(idx);
+      });
+    } else {
+      this.startSynthLoop(idx);
+    }
+
     this.notify();
   }
 
@@ -110,12 +144,23 @@ class RaveAudioEngine {
   }
 
   stop() {
-    this.stopLoop();
+    this.stopSynthLoop();
+    if (this.audioEl) {
+      this.audioEl.pause();
+    }
     this.isPlaying = false;
     this.notify();
   }
 
-  private stopLoop() {
+  private startSynthLoop(idx: number) {
+    this.step = 0;
+    const bpm = AUDIO_TRACKS[idx].bpm;
+    const stepMs = (60 / bpm / 4) * 1000;
+    this.tick();
+    this.timerId = window.setInterval(() => this.tick(), stepMs);
+  }
+
+  private stopSynthLoop() {
     if (this.timerId !== null) {
       window.clearInterval(this.timerId);
       this.timerId = null;
@@ -128,7 +173,6 @@ class RaveAudioEngine {
     return true;
   }
 
-  // Trigger a 16th-note step tailored to each of the 4 tracks
   private tick() {
     const ctx = this.ctx;
     if (!ctx || !this.masterGain) return;
@@ -137,16 +181,14 @@ class RaveAudioEngine {
     const bar = Math.floor(this.step / 16) % 4;
     const track = this.currentTrackIdx;
 
-    // 1. Kick drum (heavy 90s breakbeat / industrial punch)
     const kickPattern =
       track === 2
-        ? [1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 1] // Industrial double-kick
-        : [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0]; // Classic Amen breakbeat
+        ? [1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 1]
+        : [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0];
     if (kickPattern[s]) {
       this.triggerKick(now, track === 2 ? 1.0 : 0.8);
     }
 
-    // 2. Snare / Breakbeat clap
     const snarePattern =
       track === 2
         ? [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1]
@@ -155,13 +197,11 @@ class RaveAudioEngine {
       this.triggerSnare(now, s === 4 || s === 12 ? 0.6 : 0.25);
     }
 
-    // 3. Crisp 16th hi-hats
     if (s % 2 === 0 || (track === 1 && s % 4 === 3)) {
       this.triggerHat(now, s % 4 === 2 ? 0.22 : 0.1);
     }
 
-    // 4. TB-303 Acid Bassline / Heavy Metal Power Chord Chugs
-    const acidNotes = [55, 55, 65.41, 55, 73.42, 55, 82.41, 61.74]; // A1 minor/phrygian rave notes
+    const acidNotes = [55, 55, 65.41, 55, 73.42, 55, 82.41, 61.74];
     if (track === 0 || track === 1) {
       const accent = s === 0 || s === 6 || s === 10;
       if (s % 2 === 0 || accent) {
@@ -170,19 +210,9 @@ class RaveAudioEngine {
       }
     }
 
-    // 5. Distorted Drop-D Heavy Metal Guitar Power-Chord Stabs (Tracks 1 & 2)
     if ((track === 1 || track === 2) && (s === 0 || s === 3 || s === 6 || s === 12)) {
-      const rootFreq = bar === 3 ? 61.74 : bar === 2 ? 65.41 : 55.0; // A1 -> C2 -> B1
+      const rootFreq = bar === 3 ? 61.74 : bar === 2 ? 65.41 : 55.0;
       this.triggerMetalChord(now, rootFreq, track === 2 ? 0.32 : 0.2);
-    }
-
-    // 6. Track 2 Hellspace Siren / Track 3 Cathedral Organ Pad
-    if (track === 2 && s === 0 && bar % 2 === 0) {
-      this.triggerSiren(now);
-    }
-    if (track === 3 && s === 0) {
-      const chord = bar % 2 === 0 ? [110, 130.81, 164.81] : [98, 123.47, 146.83];
-      this.triggerOrganPad(now, chord);
     }
 
     this.step++;
@@ -282,45 +312,6 @@ class RaveAudioEngine {
     g.connect(this.masterGain);
   }
 
-  private triggerSiren(time: number) {
-    if (!this.ctx || !this.masterGain) return;
-    const osc = this.ctx.createOscillator();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(520, time);
-    osc.frequency.linearRampToValueAtTime(840, time + 0.4);
-    osc.frequency.linearRampToValueAtTime(480, time + 0.85);
-    const g = this.ctx.createGain();
-    g.gain.setValueAtTime(0.09, time);
-    g.gain.exponentialRampToValueAtTime(0.001, time + 0.88);
-    osc.connect(g);
-    g.connect(this.masterGain);
-    osc.start(time);
-    osc.stop(time + 0.9);
-  }
-
-  private triggerOrganPad(time: number, freqs: number[]) {
-    if (!this.ctx || !this.masterGain) return;
-    const g = this.ctx.createGain();
-    g.gain.setValueAtTime(0.01, time);
-    g.gain.linearRampToValueAtTime(0.11, time + 0.15);
-    g.gain.exponentialRampToValueAtTime(0.001, time + 1.5);
-    freqs.forEach((f) => {
-      if (!this.ctx) return;
-      const osc = this.ctx.createOscillator();
-      osc.type = 'square';
-      osc.frequency.setValueAtTime(f, time);
-      const lp = this.ctx.createBiquadFilter();
-      lp.type = 'lowpass';
-      lp.frequency.value = 900;
-      osc.connect(lp);
-      lp.connect(g);
-      osc.start(time);
-      osc.stop(time + 1.55);
-    });
-    g.connect(this.masterGain);
-  }
-
-  // One-shot UI / Game SFX
   playCartridgeSnap() {
     const ctx = this.ensureContext();
     if (!ctx || !this.masterGain) return;
@@ -359,8 +350,8 @@ class RaveAudioEngine {
     const ctx = this.ensureContext();
     if (!ctx || !this.masterGain) return;
     const now = ctx.currentTime;
-    const osc = this.ctx!.createOscillator();
-    const g = this.ctx!.createGain();
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
     osc.type = 'sawtooth';
     osc.frequency.setValueAtTime(340, now);
     osc.frequency.exponentialRampToValueAtTime(1280, now + 0.18);
